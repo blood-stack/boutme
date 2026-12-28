@@ -6,17 +6,31 @@ export function monitor(api) {
   const put = (key, value) => {
     for (const el of document.querySelectorAll('[data-' + key + ']')) el.textContent = value
   }
+  // A heartbeat trace of the last 48 frame intervals, like bps's CPU wave.
   function draw(chart) {
     if (!chart.clientWidth) return
     const ctx = chart.getContext('2d')
     const {width, height} = chart
     ctx.clearRect(0, 0, width, height)
-    ctx.fillStyle = '#fd3452'
+    if (history.length < 2) return
     const step = width / 48
+    const ceiling = 90
+    const top = height - 1, span = height - 2
+    ctx.beginPath()
     for (let i = 0; i < history.length; i++) {
-      const fraction = Math.min(1, history[i] / 40)
-      ctx.fillRect((48-history.length+i)*step, height, step*.76, -height*fraction)
+      const fps = history[i] ? 1000 / history[i] : 0
+      const y = top - Math.min(1, fps / ceiling) * span
+      const x = (48 - history.length + i) * step + step / 2
+      if (i) ctx.lineTo(x, y)
+      else ctx.moveTo(x, y)
     }
+    ctx.strokeStyle = '#fd3452'
+    ctx.lineWidth = 1.5
+    ctx.lineJoin = 'round'
+    ctx.lineCap = 'round'
+    ctx.shadowColor = '#fd345299'
+    ctx.shadowBlur = 6
+    ctx.stroke()
   }
   function details() {
     const canvas = document.getElementById('fluid-canvas')

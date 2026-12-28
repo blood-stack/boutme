@@ -32,7 +32,7 @@ The fluid check verifies native allocation at 1440×900 and 3840×2160, then rep
 | Use /, search for Fondly, then ArrowDown and Enter. Reload, go back and switch categories. Try a nonsense term. | Matching rows open by keyboard, links survive reload and empty searches explain the result. Escape clears the search. |
 | Split the Bloodstack preview, open the collection and follow all project rows. | Six lead projects appear. Details include public sources and usable demos or screenshots. |
 | In Bitty add terminals to the limit, resize, select a stacked tab and close terminals. | Rectangles halve alternately. Overflow tabs share a pane. The selected sample is visible and the last terminal stays open. |
-| Expand bps, watch the values, then press Escape. Switch tabs and return. | Chart, timing values and active buffer dimensions update. Escape restores focus. Hidden rendering stops and resumes on return. |
+| Expand bps, watch the values, then press Escape. Switch tabs and return. | The heartbeat trace and timing values update, including a downward spike when the page stalls, and active buffer dimensions appear. Escape restores focus. Hidden rendering stops and resumes on return. |
 | Enable reduced motion, then disable WebGL2 and reload. | Reduced motion holds one frame. With WebGL2 unavailable the background is static and the portfolio remains usable. |
 | Open the résumé selector, choose variants, download, then check Blog, Project archive, email and Upwork. | Résumés remain on the existing site. Links reach their original destinations. External profiles may require a signed-in interactive browser. |
 
