@@ -25,25 +25,26 @@ const vertex = `#version 300 es
 ${lighting}
 layout(location=0) in vec3 grain;
 uniform highp sampler2D surface;
-uniform vec2 resolution;
+uniform vec2 crop;
+uniform float pointScale;
 uniform bool film;
 out vec4 ink;
 out vec2 at;
 void main() {
   if (film) {
     vec2 xy = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
-    at = vec2(xy.x, 1. - xy.y);
+    at = .5 + (vec2(xy.x, 1. - xy.y) - .5) * crop;
     gl_Position = vec4(2. * xy - 1., 0, 1);
     return;
   }
   vec2 uv = grain.xy / vec2(${W}., ${H}.);
   vec4 s = texture(surface, uv + .5 / vec2(textureSize(surface, 0)));
-  float wet = smoothstep(.035, .32, s.a);
+  float wet = smoothstep(.12, .22, s.a);
   vec4 lit = light(s.rgb);
   float noise = fract(sin(float(gl_VertexID) * 12.9898) * 43758.5453);
   ink = vec4(lit.rgb, 1.) * wet;
-  gl_Position = vec4(uv * vec2(2, -2) + vec2(-1, 1), 0, 1);
-  gl_PointSize = max(1., resolution.x / ${W}. * 1.5 * clamp(lit.a + .46 * (noise - .5), .13, 1.15));
+  gl_Position = vec4((uv - .5) * vec2(2, -2) / crop, 0, 1);
+  gl_PointSize = max(1., pointScale * clamp(lit.a + .46 * (noise - .5), .13, 1.15));
 }`
 const fragment = `#version 300 es
 precision highp float;
@@ -56,7 +57,10 @@ out vec4 color;
 void main() {
   if (film) {
     vec4 s = texture(surface, at);
-    float wet = smoothstep(.035, .32, s.a);
+    // Resolve the fluid boundary in screen pixels even on a coarse density grid.
+    float edge = max(fwidth(s.a), .01);
+    float wet = smoothstep(.15 - edge, .15 + edge, s.a);
+    if (wet == 0.) { color = vec4(0.); return; }
     vec4 lit = light(s.rgb);
     float gloss = smoothstep(.735, 1.16, lit.a);
     float fill = mix(min(1., lit.a * lit.a), .19 + .81 * gloss * gloss, smoothstep(.19, .88, s.a));
@@ -106,7 +110,8 @@ async function initialize(canvas) {
   const { instance } = await WebAssembly.instantiate(await response.arrayBuffer())
   const sim = instance.exports
   const per = 5
-  let count = innerWidth < 700 ? 1024 : 1536
+  const capacity = innerWidth < 700 ? 1024 : 1536
+  let count = capacity
   let total = count * per
   const stride = sim.airlock_grain_size()
   const drops = sim.blood_alloc(sim.airlock_particle_size() * count, 16)
@@ -114,7 +119,7 @@ async function initialize(canvas) {
   const pixels = sim.blood_alloc(cells * 4, 16)
   const grains = sim.blood_alloc(stride * total, 16)
   const image = new Uint8Array(sim.memory.buffer, pixels, cells * 4)
-  let marks = new Uint8Array(sim.memory.buffer, grains, stride * total)
+  const marks = new Uint8Array(sim.memory.buffer, grains, stride * total)
   sim.airlock_pour(drops, count)
   sim.airlock_seed(drops, count, grains, total, field, cells * 3)
 
@@ -127,9 +132,9 @@ async function initialize(canvas) {
   gl.bufferData(gl.ARRAY_BUFFER, marks.byteLength, gl.DYNAMIC_DRAW)
   gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0)
   gl.enableVertexAttribArray(0)
-  gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
 
+  const portrait = matchMedia('(orientation: portrait)')
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   let x = W / 2, y = H / 2, dx = 0, dy = 0, pressed = 0, time = 0, last = 0, frame = 0
 
@@ -151,38 +156,45 @@ async function initialize(canvas) {
     }
     sim.airlock_surface(drops, count, field, cells * 3, pixels, cells * 4)
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, rows, gl.RGBA, gl.UNSIGNED_BYTE, image)
-    gl.bufferSubData(gl.ARRAY_BUFFER, 0, marks)
-    gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, marks, 0, stride * total)
+    gl.disable(gl.BLEND)
     gl.uniform1i(film, 1)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
+    gl.enable(gl.BLEND)
     gl.uniform1i(film, 0)
-    // One-pixel grains cover more of a smaller buffer.
-    gl.drawArrays(gl.POINTS, 0, Math.round(total * scale * scale))
+    gl.drawArrays(gl.POINTS, 0, total)
   }
-  // Leave the last fluid frame on screen while Chrome handles wheel input.
-  let wheelUntil = 0
-  addEventListener('wheel', () => { wheelUntil = performance.now() + 150 }, { passive: true })
-  // Airlock shuffles particles so a shorter prefix still covers the whole sheet.
-  let scale = 1, slow = 0, samples = 0
+
+  // Crop the pool in the shader instead of shading the overscan outside the window.
+  let cropX, cropY
+  const levels = [1, .75, .5]
+  let level = 0, slow = 0, samples = 0, stable = 0
   function resize() {
-    const width = Math.min(canvas.clientWidth, W) * scale
-    canvas.width = Math.round(width)
-    canvas.height = Math.round(width * H / W)
+    const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight)
+    const zoom = 1.2 * Math.max(w / W, h / H)
+    cropX = w / (zoom * W)
+    cropY = h / (zoom * H)
+    const scale = Math.min(devicePixelRatio, 3840 / w, 2160 / h) * levels[level]
+    canvas.width = Math.round(w * scale)
+    canvas.height = Math.round(h * scale)
     gl.viewport(0, 0, canvas.width, canvas.height)
-    gl.uniform2f(gl.getUniformLocation(program, 'resolution'), canvas.width, canvas.height)
+    gl.uniform2f(gl.getUniformLocation(program, 'crop'), cropX, cropY)
+    gl.uniform1f(gl.getUniformLocation(program, 'pointScale'), Math.min(3, zoom * scale))
   }
   function animate(now) {
     frame = requestAnimationFrame(animate)
-    if (now < wheelUntil) { last = 0; return }
     const ms = last ? now - last : 1000 / 60
     last = now
-    if (ms > 18) slow++
-    if (++samples === 24) {
-      if (slow >= 5 && scale > .375) {
-        scale = Math.max(.375, scale * .7)
-        count = Math.max(512, Math.floor(count * .7))
+    if (ms > 20) slow++
+    if (++samples === 30) {
+      stable = slow <= 1 ? stable + 1 : 0
+      const next = slow >= 4 ? Math.min(level + 1, levels.length - 1)
+        : stable >= 5 ? Math.max(level - 1, 0) : level
+      if (next !== level) {
+        level = next
+        stable = 0
+        count = Math.round(capacity * levels[level])
         total = count * per
-        marks = marks.subarray(0, stride * total)
         resize()
       }
       samples = slow = 0
@@ -193,7 +205,7 @@ async function initialize(canvas) {
     if (lost) return
     cancelAnimationFrame(frame)
     cancel()
-    last = samples = slow = 0
+    last = samples = slow = stable = 0
     if (document.hidden || canvas.hidden) {
       canvas.dataset.state = 'paused'
       return
@@ -210,9 +222,9 @@ async function initialize(canvas) {
     const box = canvas.getBoundingClientRect()
     let u = (clientX - box.left) / box.width, v = (clientY - box.top) / box.height
     // fluid.css turns the pool a quarter turn clockwise in a tall window.
-    if (box.height > box.width) [u, v] = [v, 1 - u]
-    u *= W
-    v *= H
+    if (portrait.matches) [u, v] = [v, 1 - u]
+    u = (.5 + (u - .5) * cropX) * W
+    v = (.5 + (v - .5) * cropY) * H
     if (moving) {
       dx += u - x
       dy += v - y

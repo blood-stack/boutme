@@ -30,17 +30,17 @@ test('missing WebGL2 leaves the static wallpaper visible', async () => {
 
 test('Blood renders a still frame, suspends and lowers resolution on slow displays', async () => {
   const motion = Object.assign(new EventTarget(), { matches: true })
-  const canvas = Object.assign(new EventTarget(), { dataset: {}, clientWidth: 896, clientHeight: 416 })
+  const canvas = Object.assign(new EventTarget(), { dataset: {}, clientWidth: 1920, clientHeight: 1080 })
   let raf, hiddenChanged, pixels, grainBytes
   const gl = {
     getProgramParameter: () => true,
-    bufferSubData(target, offset, data) { grainBytes = data.byteLength },
+    bufferSubData(target, offset, data, start, length) { grainBytes = length ?? data.byteLength },
     texSubImage2D(...args) { pixels = args.at(-1) }
   }
   canvas.getContext = () => new Proxy(gl, { get: (obj, key) => obj[key] ?? (() => {}) })
   const { readFile } = await import('node:fs/promises')
   Object.assign(globalThis, {
-    document: new EventTarget(), innerWidth: 896, devicePixelRatio: 1,
+    document: new EventTarget(), innerWidth: 1920, devicePixelRatio: 2,
     addEventListener() {}, matchMedia: () => motion,
     fetch: async url => new Response(await readFile(url)),
     requestAnimationFrame(fn) { raf = fn; return 1 },
@@ -55,14 +55,20 @@ test('Blood renders a still frame, suspends and lowers resolution on slow displa
   motion.dispatchEvent(new Event('change'))
   assert.equal(canvas.dataset.ready, 'true')
   const width = canvas.width
+  assert.deepEqual([width, canvas.height], [3840, 2160])
   const initial = grainBytes
   for (let i = 1; i <= 60; ++i) raf(i * 1000 / 60)
   assert.equal(canvas.width, width)
   assert.equal(grainBytes, initial)
   for (let i = 1; i <= 60; ++i) raf(1000 + i * 35)
   assert.ok(canvas.width < width)
+  for (let i = 1; i <= 90; ++i) raf(3100 + i * 35)
+  assert.deepEqual([canvas.width, canvas.height], [1920, 1080], 'keep at least half resolution')
   assert.ok(grainBytes < initial, 'simulate fewer grains under sustained load')
   assert.ok(grainBytes >= initial / 3, 'preserve the 512-particle minimum')
+  for (let i = 1; i <= 600; ++i) raf(6250 + i * 1000 / 60)
+  assert.equal(canvas.width, width, 'recover native resolution after sustained smooth frames')
+  assert.equal(grainBytes, initial)
   document.hidden = true
   document.dispatchEvent(new Event('visibilitychange'))
   assert.equal(raf, undefined)

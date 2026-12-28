@@ -26,7 +26,15 @@ On 2026-12-28, we ran Google Chrome 159.0.8154.112 headless at 1440×900. Values
 | 3 | Live | 278.0 | 1,254,781 | 0.134 | 8.0 | 151.8 | – | – |
 | 3 | Local | 67.2 | 399,570 | 0 | 60.0 | 18.6 | 22.4 | 22.8 |
 
-Each local run had the WebGL2 fluid active at 896×416. All three reached the local interaction target of under 100 ms. Frame rate depends on Chrome’s graphics backend and system load. The renderer reduces both its drawing buffer and Blood's active particle count if at least five of 24 measured intervals exceed 18 ms. Reloading restores the initial resolution.
+Each local run had the WebGL2 fluid active at 896×416. All three reached the local interaction target of under 100 ms. Frame rate depends on Chrome’s graphics backend and system load. These historical timings predate the viewport-sized renderer.
+
+## About fluid
+
+The canvas follows the visible viewport and device pixel ratio up to 3840×2160, rotated in portrait. The shader crops the pool and resolves its edge in screen pixels. The simulation still uses Blood’s 224×104 density field. The output dimensions describe the rendering buffer.
+
+Every 30 frames, four or more intervals over 20 ms lower resolution and particle count one step. The levels are 100%, 75% and 50% on each axis. Five consecutive windows with at most one slow interval each restore one step. The bps panel reports actual page frame intervals, including stalls. Expand it for the current drawing size.
+
+On a GTX 1070, two five-second 4K pointer samples averaged 51.3 and 50.2 FPS, with 33.4 ms p95 intervals. Both scaled down to 1920×1080. At 1440×900 the samples averaged 56.6 and 52.8 FPS. See the [before and after check](postmortem/2026-12-28-fluid.md).
 
 ## Repeat
 

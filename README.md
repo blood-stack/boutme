@@ -6,7 +6,7 @@ Explore Kevin Mok’s portfolio as a tiling desktop built with [Blood](https://g
 
 The projects on this desktop help run it. Split a terminal to see how Bitty assigns space, drag across the wallpaper to stir the fluid, then watch the frame graph respond. If you build browser interfaces, you can trace each interaction from a DOM event into a tested Blood function.
 
-The [desktop benchmark](docs/performance.md) measured 60 FPS and zero layout shift across three local Chrome runs at 1440 × 900, using median results. The [phone layout](assets/boutme-phone.png) stacks the windows below 1024 px.
+The original [desktop benchmark](docs/performance.md) measured 60 FPS and zero layout shift across three local Chrome runs at 1440 × 900, using median results. The [phone layout](assets/boutme-phone.png) stacks the windows below 1024 px.
 
 ## Tech stack and why we chose it
 
@@ -36,7 +36,7 @@ Bitty halves the available space clockwise. When another split would leave fewer
 - **Tab** and **Shift+Tab** cycle desktop windows from the desktop or a window frame. Enter moves into a window. Use **h j k l** to move left, down, up and right outside text fields. Escape leaves a maximized window. Below 1024px the windows stack and the page scrolls.
 - **Fluid** controls wallpaper opacity. **Beam** controls window transparency, shadows, corners and inactive dimming. Each reset affects only that window. Preferences stay in local storage for the current origin. Storage errors fall back to in-memory choices.
 - **Bitty** opens three sample terminals. Select a tab or pane, add up to 12, and close down to one. Use left and right arrows on a tab. Alt+W, Alt+Q and Alt+P/N work where the browser and desktop pass them through.
-- **bps** measures this page. The bars show the latest 48 frame intervals, capped at 40 ms on the graph. Expand for paint timing and renderer state. Hidden tabs suspend sampling and animation. Reduced motion holds the fluid still. Without WebGL2, a static wallpaper remains.
+- **bps** measures this page. The bars show the latest 48 frame intervals, capped at 40 ms on the graph. Expand for paint timing, renderer state and drawing size. Fluid targets device resolution up to 4K and adjusts to frame load. Hidden tabs suspend sampling and animation. Reduced motion holds the fluid still. Without WebGL2, a static wallpaper remains.
 
 The [reviewed catalog](docs/catalog.md) covers tools for application review, Codex session analysis and AI quota monitoring, alongside Linux, web and teaching projects. Each detail includes a source and either a live interaction, a screenshot or a guided sample. No GitHub requests run during normal browsing. The [résumé selector](https://kevin-mok.com/resume), [blog](https://kevin-mok.com/blog) and [project archive](https://kevin-mok.com/projects) stay on the existing site.
 

@@ -10,6 +10,7 @@ Use Google Chrome Stable, Node 22, Xvfb and the Playwright and axe-core packages
 export PLAYWRIGHT_FROM="${PW_PROJECT:?Set PW_PROJECT first}/package.json"
 url=http://127.0.0.1:3006/
 node tests/chrome.mjs "$url"
+node tests/fluid-fps.mjs "$url"
 node tests/sizing.mjs "$url"
 node tests/explorer.mjs "$url"
 xvfb-run -a node tests/visibility.mjs "$url"
@@ -17,7 +18,7 @@ node scripts/verify-projects.mjs
 node tests/links.mjs
 ```
 
-The last two checks need network access. The verifier uses authenticated GitHub CLI metadata and compares the five screenshot files with the reviewed upstream images. The link check selects every résumé variant, fetches each resulting download and checks HTTP status, PDF header and end marker without retaining the PDFs. The Chrome suite writes local captures under `output/playwright/`. The visibility test uses a disposable Chrome profile and leaves the personal profile alone.
+The fluid check verifies native allocation at 1440×900 and 3840×2160, then reports five seconds of pointer motion at each size. Check the GPU name, frame intervals, bps samples and active buffer sizes together. The last two checks need network access. The verifier uses authenticated GitHub CLI metadata and compares the five screenshot files with the reviewed upstream images. The link check selects every résumé variant, fetches each resulting download and checks HTTP status, PDF header and end marker without retaining the PDFs. The Chrome suite writes local captures under `output/playwright/`. The visibility test uses a disposable Chrome profile and leaves the personal profile alone.
 
 ## Manual checks
 
@@ -30,7 +31,7 @@ The last two checks need network access. The verifier uses authenticated GitHub 
 | Use /, search for quotarev, then ArrowDown and Enter. Reload, go back and switch categories. Try a nonsense term. | Matching rows open by keyboard, links survive reload and empty searches explain the result. Escape clears the search. |
 | Split the Bloodstack preview, open the collection and follow all project rows. | Six lead projects appear. Details include public sources and usable demos or screenshots. |
 | In Bitty add terminals to the limit, resize, select a stacked tab and close terminals. | Rectangles halve alternately. Overflow tabs share a pane. The selected sample is visible and the last terminal stays open. |
-| Expand bps, watch the values, then press Escape. Switch tabs and return. | Chart and timing values update. Escape restores focus. Hidden rendering stops and resumes on return. |
+| Expand bps, watch the values, then press Escape. Switch tabs and return. | Chart, timing values and active buffer dimensions update. Escape restores focus. Hidden rendering stops and resumes on return. |
 | Enable reduced motion, then disable WebGL2 and reload. | Reduced motion holds one frame. With WebGL2 unavailable the background is static and the portfolio remains usable. |
 | Open the résumé selector, choose variants, download, then check Blog, Project archive, email and Upwork. | Résumés remain on the existing site. Links reach their original destinations. External profiles may require a signed-in interactive browser. |
 

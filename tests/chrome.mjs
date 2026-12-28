@@ -103,6 +103,7 @@ try {
   await page.waitForSelector('dialog[open]')
   await page.waitForFunction(()=>Number(document.querySelector('dialog [data-fps]').textContent)>0)
   assert.ok(Number(await locate('dialog [data-load]').innerText())>0)
+  assert.match(await locate('#renderer').innerText(), /WebGL2 · \d+×\d+ · active/)
   await press('Escape')
   assert.equal(await page.evaluate(()=>document.activeElement.id), 'open-bps')
   await click('a[href="#bitty"]')

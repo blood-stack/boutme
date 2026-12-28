@@ -21,7 +21,7 @@ export function monitor(api) {
   function details() {
     const canvas = document.getElementById('fluid-canvas')
     document.getElementById('renderer').textContent = canvas.dataset.ready
-      ? 'WebGL2 · ' + canvas.dataset.state : 'Static'
+      ? `WebGL2 · ${canvas.width}×${canvas.height} · ${canvas.dataset.state}` : 'Static'
     const paint = performance.getEntriesByName('first-contentful-paint')[0]
     if (paint) document.getElementById('paint').textContent = Math.round(paint.startTime) + ' ms'
   }
