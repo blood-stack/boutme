@@ -1,0 +1,5 @@
+/// `boutmecore`: testable logic. No drawing code, no C.
+Package {
+    name: "boutmecore"
+    version: "0.1.0"
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="ink" x2=".4" y2="1">
+      <stop stop-color="#ff6a72"/><stop offset=".5" stop-color="#ff2443"/><stop offset="1" stop-color="#cb0029"/>
+    </linearGradient>
+    <pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse">
+      <path d="M0 0H1M0 0V1" stroke="#15030b" stroke-width=".12"/>
+    </pattern>
+    <path id="drop" d="M15 0h2v3h2v4h2v3h2v3h2v2h2v3h2v3h1v6h-1v3h-2v2h-2v2h-4v1H11v-1H7v-2H5v-2H3v-3H2v-7h1v-3h2v-3h2v-2h2v-2h2V7h2V4h2z"/>
+  </defs>
+  <use href="#drop" fill="url(#ink)"/>
+  <path fill="#ff8891" d="M15 4h1v4h-1v3h-2v3h-2v2h-1v2H8v3H7v4H5v-5h1v-3h2v-3h2v-2h2V9h2V6h1z"/>
+  <path fill="#ff4157" d="M20 12h1v3h2v3h1v4h1v4h-2v2h-2v2h-5v-2h3v-2h1v-3h1v-6h-1z"/>
+  <path fill="#9f062b" d="M29 22h1v5h-1v3h-2v2h-2v2h-4v1H11v-1H7v-2h4v1h8v-1h3v-1h3v-2h2v-3h1v-4z"/>
+  <path fill="#ffbdc2" d="M6 21h1v3H6zm1-3h1v2H7zm1-2h1v1H8zm1 10h1v1H9z"/>
+  <use href="#drop" fill="url(#grid)"/>
+</svg>

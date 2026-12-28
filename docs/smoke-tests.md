@@ -1,0 +1,35 @@
+# Verify the portfolio
+
+Build the site, run Chrome against the server’s printed address and test the external destinations separately. Check the mobile layout, keyboard navigation and saved appearance before sharing a preview.
+
+## Automated checks
+
+Use Google Chrome Stable, Node 22, Xvfb and the Playwright and axe-core packages. Set PW_PROJECT to a directory with both packages installed. Run the [build and Blood checks](../README.md#verify), start the preview, then use the actual port in a second Bash session.
+
+```sh
+export PLAYWRIGHT_FROM="${PW_PROJECT:?Set PW_PROJECT first}/package.json"
+url=http://127.0.0.1:3006/
+node tests/chrome.mjs "$url"
+node tests/sizing.mjs "$url"
+node tests/explorer.mjs "$url"
+xvfb-run -a node tests/visibility.mjs "$url"
+node scripts/verify-projects.mjs
+node tests/links.mjs
+```
+
+The last two checks need network access. The verifier uses authenticated GitHub CLI metadata and compares the five screenshot files with the reviewed upstream images. The link check selects every résumé variant, fetches each resulting download and checks HTTP status, PDF header and end marker without retaining the PDFs. The Chrome suite writes local captures under `output/playwright/`. The visibility test uses a disposable Chrome profile and leaves the personal profile alone.
+
+## Manual checks
+
+| Action | Expected |
+|---|---|
+| Open both printed URLs. Visit the phone URL from a connected tailnet device. | Each displays the same desktop. At 1024px the six windows tile. At 1023px they stack. The photo and résumé link remain visible with scripts disabled. |
+| Move and drag the pointer, then tap and scroll on mobile. Set opacity to zero and reset. | The fluid reacts without consuming native scrolling. At zero, rendering stops. Reset restores 55%. |
+| Toggle the three Beam effects and change transparency. Reload and reset Beam. | Corners, shadows and inactive background change independently. Text remains opaque. Reload restores the choices. Reset returns to 22% transparency without changing fluid. |
+| Press Tab, Shift+Tab, h, j, k, l and Enter. Maximize the main window and press Escape. | Focus follows the active outline. Enter reaches controls. Escape restores the other tiles. |
+| Use /, search for quotarev, then ArrowDown and Enter. Reload, go back and switch categories. Try a nonsense term. | Matching rows open by keyboard, links survive reload and empty searches explain the result. Escape clears the search. |
+| Split the Bloodstack preview, open the collection and follow all project rows. | Six lead projects appear. Details include public sources and usable demos or screenshots. |
+| In Bitty add terminals to the limit, resize, select a stacked tab and close terminals. | Rectangles halve alternately. Overflow tabs share a pane. The selected sample is visible and the last terminal stays open. |
+| Expand bps, watch the values, then press Escape. Switch tabs and return. | Chart and timing values update. Escape restores focus. Hidden rendering stops and resumes on return. |
+| Enable reduced motion, then disable WebGL2 and reload. | Reduced motion holds one frame. With WebGL2 unavailable the background is static and the portfolio remains usable. |
+| Open the résumé selector, choose variants, download, then check Blog, Project archive, email and Upwork. | Résumés remain on the existing site. Links reach their original destinations. External profiles may require a signed-in interactive browser. |

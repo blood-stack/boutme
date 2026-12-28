@@ -1,0 +1,170 @@
+/// Port of Bitty d530c84 app/layout.blood. Split the remainder clockwise
+/// and stack overflow tabs once the remainder drops below 24 columns or 8 rows.
+namespace boutmecore
+
+/// Plan minimum for a tiled shell.
+pub const TILE_MIN_COLS: u64 = 24u64
+pub const TILE_MIN_ROWS: u64 = 8u64
+
+/// The half share used for every split, as an exact integer ratio so the
+/// geometry is deterministic across platforms.
+pub const HALF_NUM: u64 = 500u64
+pub const HALF_DEN: u64 = 1000u64
+
+/// A window-pixel rectangle: origin plus size.
+@derive(Copy, Eq)
+pub struct Rect {
+    pub x: u32
+    pub y: u32
+    pub w: u32
+    pub h: u32
+}
+
+pub fn Rect.right(r: Rect) -> u32 {
+    r.x + r.w
+}
+
+pub fn Rect.bottom(r: Rect) -> u32 {
+    r.y + r.h
+}
+
+/// True when the window pixel lies inside the rectangle.
+pub fn Rect.contains(r: Rect, x: i32, y: i32) -> bool {
+    if x < 0i32 || y < 0i32 {
+        return false
+    }
+    x.to_u32() >= r.x && x.to_u32() < Rect.right(r)
+        && y.to_u32() >= r.y && y.to_u32() < Rect.bottom(r)
+}
+
+/// Primary share of one split: `extent * 500 / 1000` rounded to nearest,
+/// clamped so both pieces stay at least one pixel wide.
+pub fn half_primary(extent: u32) -> u32 {
+    if extent < 2u32 {
+        return if extent == 0u32 { 0u32 } else { 1u32 }
+    }
+    let raw: u64 = (extent.to_u64() * HALF_NUM + HALF_DEN / 2u64) / HALF_DEN
+    let lo: u64 = 1u64
+    let hi: u64 = extent.to_u64() - 1u64
+    let part: u64 = if raw < lo { lo } else if raw > hi { hi } else { raw }
+    part.to_u32()
+}
+
+/// One tiled workspace: rectangles in tab order plus the index where stacking
+/// starts (`count` means everything is tiled).
+pub struct Layout {
+    priv rects: Vec<Rect>
+    priv stacked_from: u64
+}
+
+/// The rectangle assigned to `index`. Stacked shells share their rectangle,
+/// so an out-of-range or stacked index still resolves deterministically.
+pub fn Layout.rect(l: Layout, index: u64) -> Rect {
+    if l.rects.len() == 0u64 {
+        return Rect { x: 0u32, y: 0u32, w: 0u32, h: 0u32 }
+    }
+    if index >= l.rects.len() {
+        return l.rects[l.rects.len() - 1u64]
+    }
+    l.rects[index]
+}
+
+pub fn Layout.count(l: Layout) -> u64 {
+    l.rects.len()
+}
+
+pub fn Layout.stacked_from(l: Layout) -> u64 {
+    l.stacked_from
+}
+
+pub fn Layout.stacked(l: Layout) -> bool {
+    l.stacked_from < l.rects.len()
+}
+
+/// Shift every rectangle by an inset (the tab strip reduces the tiled area).
+pub fn Layout.inset(l: Layout, dx: u32, dy: u32) -> Layout {
+    let moved: Vec<Rect> = Vec.new<Rect>()
+    let i: u64 = 0u64
+    while i < l.rects.len() {
+        let r: Rect = l.rects[i]
+        moved.push(Rect { x: r.x + dx, y: r.y + dy, w: r.w, h: r.h })
+        i += 1u64
+    }
+    Layout { rects: moved, stacked_from: l.stacked_from }
+}
+
+pub fn Layout.hit(l: Layout, x: i32, y: i32) -> Option<u64> {
+    let i: u64 = 0u64
+    while i < l.rects.len() {
+        if Rect.contains(l.rects[i], x, y) {
+            return .Some(i)
+        }
+        i += 1u64
+    }
+    .None
+}
+
+/// Clockwise halving spiral of `width`x`height` into `count` tiles.
+///
+/// Tile 0 takes half of the full rectangle and the split axis alternates
+/// vertical/horizontal as the remainder shrinks. The last tiled shell always
+/// owns the whole remainder, so two tiles fill the window. When at least two
+/// shells are still unplaced and the next rectangle would fall below the 24x8
+/// minimum, the split stops: the remaining shells stack on that remainder and
+/// `stacked_from` names the first stacked shell.
+pub fn fibonacci_layout(width: u32, height: u32, count: u64,
+                        cell_w: u32, cell_h: u32) -> Layout {
+    let rects: Vec<Rect> = Vec.new<Rect>()
+    let cw: u64 = if cell_w == 0u32 { 1u64 } else { cell_w.to_u64() }
+    let ch: u64 = if cell_h == 0u32 { 1u64 } else { cell_h.to_u64() }
+    let min_w: u64 = TILE_MIN_COLS * cw
+    let min_h: u64 = TILE_MIN_ROWS * ch
+    if count == 0u64 {
+        return Layout { rects, stacked_from: 0u64 }
+    }
+    let x: u32 = 0u32
+    let y: u32 = 0u32
+    let w: u32 = width
+    let h: u32 = height
+    let vertical: bool = true
+    let i: u64 = 0u64
+    let stacked_from: u64 = count
+    while i < count {
+        if i + 1u64 == count {
+            rects.push(Rect { x, y, w, h })
+            i += 1u64
+            continue
+        }
+        let pw: u32 = half_primary(w)
+        let ph: u32 = half_primary(h)
+        let primary: Rect = if vertical {
+            Rect { x, y, w: pw, h }
+        } else {
+            Rect { x, y, w, h: ph }
+        }
+        let rest: Rect = if vertical {
+            Rect { x: x + pw, y, w: w - pw, h }
+        } else {
+            Rect { x, y: y + ph, w, h: h - ph }
+        }
+        rects.push(primary)
+        i += 1u64
+        if i + 1u64 < count
+            && (rest.w.to_u64() < min_w || rest.h.to_u64() < min_h) {
+            stacked_from = i
+            let j: u64 = i
+            while j < count {
+                rects.push(rest)
+                j += 1u64
+            }
+            i = count
+            break
+        }
+        x = rest.x
+        y = rest.y
+        w = rest.w
+        h = rest.h
+        vertical = !vertical
+    }
+    Layout { rects, stacked_from }
+}

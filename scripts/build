@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+stage=$(mktemp -d .build.XXXXXX)
+trap 'rm -rf "$stage"' EXIT
+scripts/wasm "$stage/boutme.wasm"
+mkdir "$stage"/{fonts,projects}
+cp web/{index.html,LICENSE-blood,fluid.wasm,kevin.webp} web/{icons,drop,km,work}.svg "$stage/"
+cp web/{desktop,explorer,fluid}.css web/{desktop,explorer,bitty,performance,state,catalog,fluid}.js "$stage/"
+cp web/fonts/{OFL.txt,JetBrainsMono-{Regular,Bold}.woff2} "$stage/fonts/"
+cp web/projects/{banger.png,bond.png,bssh.png,fondly.jpg,quotarev.png} "$stage/projects/"
+rm -rf dist
+mv "$stage" dist

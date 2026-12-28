@@ -1,0 +1,53 @@
+namespace boutme
+
+@export("navigate")
+pub fn navigate(tile: i32, key: [u8]) -> i32 {
+    boutmecore.navigate(tile, std.text.from_utf8_slice(key) ?? "")
+}
+
+@export("cycle")
+pub fn cycle(index: i32, delta: i32, count: i32) -> i32 {
+    boutmecore.cycle(index, delta, count)
+}
+
+@export("viewIndex")
+pub fn view_index(name: [u8]) -> i32 {
+    boutmecore.view_index(std.text.from_utf8_slice(name) ?? "")
+}
+
+@export("matches")
+pub fn matches(text: [u8], query: [u8], mask: u32, category: u32) -> i32 {
+    let source = std.text.from_utf8_slice(text) ?? ""
+    let term = std.text.from_utf8_slice(query) ?? ""
+    if boutmecore.matches(source, term, mask, category) { 1 } else { 0 }
+}
+
+@export("setting")
+pub fn setting(field: i32, value: i32) -> i32 {
+    boutmecore.setting(field, value)
+}
+
+@export("fps")
+pub fn fps(frames: i32, elapsed: f64) -> f64 {
+    boutmecore.fps(frames, elapsed)
+}
+
+@export("frameMs")
+pub fn frame_ms(frames: i32, elapsed: f64) -> f64 {
+    boutmecore.frame_ms(frames, elapsed)
+}
+
+/// Write x, y, width, height per tab and return the first stacked index.
+@export("layout")
+pub fn layout(width: u32, height: u32, count: u32, cell_width: u32, cell_height: u32, mut output: [u32]) -> u32 {
+    assert count <= 12 && output.len() >= count.to_u64() * 4
+    let tiles = boutmecore.fibonacci_layout(width, height, count.to_u64(), cell_width, cell_height)
+    for i in 0u64..tiles.count() {
+        let r = tiles.rect(i)
+        output[i * 4] = r.x
+        output[i * 4 + 1] = r.y
+        output[i * 4 + 2] = r.w
+        output[i * 4 + 3] = r.h
+    }
+    tiles.stacked_from().to_u32()
+}

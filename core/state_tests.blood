@@ -1,0 +1,49 @@
+namespace boutmecore
+
+test "focus crosses columns and wraps through the right column only" {
+    assert navigate(0, "l") == 1
+    assert navigate(3, "h") == 0
+    assert navigate(0, "j") == 0
+    assert navigate(1, "k") == 5
+    assert navigate(5, "j") == 1
+    assert navigate(0, "prev") == 5
+    assert navigate(5, "next") == 0
+    assert navigate(3, "?") == 3
+}
+
+test "selection wraps multiple times in both directions" {
+    assert cycle(0, -7, 3) == 2
+    assert cycle(4, 8, 5) == 2
+    assert cycle(3, -1, 0) == 0
+}
+
+test "unknown views return home" {
+    assert view_index("portfolio") == 1
+    assert view_index("bitty") == 2
+    assert view_index("contact") == 3
+    assert view_index("missing") == 0
+}
+
+test "local search requires both text and category" {
+    assert matches("Bitty", "ITT", 3, 2)
+    assert matches("Beam", "", 0, 0)
+    assert !matches("Beam", "am", 1, 2)
+    assert !matches("Beam", "xyz", 1, 1)
+}
+
+test "appearance settings reject unknown or out of range values" {
+    assert setting(0, 86) == 55
+    assert setting(0, 0) == 0
+    assert setting(1, 70) == 70
+    assert setting(1, -1) == 22
+    assert setting(2, -1) == 1
+    assert setting(3, 0) == 0
+    assert setting(4, -1) == 0
+}
+
+test "frame samples round independently and ignore missing data" {
+    assert fps(60, 1000.0) == 60.0
+    assert frame_ms(60, 1000.0) == 16.7
+    assert fps(1, 0.0) == 0.0
+    assert frame_ms(0, 1000.0) == 0.0
+}

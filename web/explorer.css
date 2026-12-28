@@ -1,0 +1,105 @@
+.explorer {
+  max-width: 86ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  line-height: 1.6;
+}
+.explorer h2 { font-size: 1.5em; margin: 0 0 .55em; color: var(--text) }
+.explorer a, .explorer button { color: var(--accent); text-decoration: none; cursor: pointer }
+.explorer a:hover, .explorer button:hover { text-decoration: underline }
+.explorer button, .explorer input {
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-height: 2.7em;
+}
+.explorer :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+.explorer small, .project-search, .project-search input::placeholder { font-size: .91em; color: var(--muted) }
+.project-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap }
+.project-heading a { font-size: .88em }
+.project-filters, .project-links { display: flex; flex-wrap: wrap; column-gap: 1.3em; align-items: center }
+.project-filters button { color: var(--muted); border-bottom: 2px solid transparent }
+.project-filters button[aria-pressed=true] { color: var(--accent); border-color: currentColor }
+.project-search {
+  display: flex;
+  gap: .8em;
+  align-items: center;
+  border: 1px solid var(--line);
+  padding: .2em .85em;
+  margin: 1em 0;
+  border-radius: 5px;
+  background: var(--surface);
+}
+.project-search input { flex: 1; color: var(--text); min-width: 0 }
+.project-search:focus-within { border-color: var(--accent) }
+.project-search input:focus-visible { outline: none }
+.project-search kbd { font: inherit; border: 1px solid var(--line); padding: 0 .45em; border-radius: 3px }
+.project-list > a {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1em;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  min-height: 3.25em;
+  padding: .45em .7em;
+}
+.project-list strong { color: var(--text); font-weight: 600 }
+.project-list > a:is(:hover,:focus-visible) { text-decoration: none; background: #ff526b14 }
+.project-list > a:is(:hover,:focus-visible) strong { color: var(--accent) }
+.project-list > .project-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5em 1em;
+  align-items: center;
+  padding: 1em 1.25em;
+  margin-bottom: .5em;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.project-feature a:first-child { display: grid; gap: .4em }
+.project-feature a:first-child:hover { text-decoration: none }
+.project-feature a:first-child:hover b { text-decoration: underline }
+.project-feature a:nth-child(2) { font-size: .86em; color: var(--muted) }
+.project-feature button { grid-area: 1 / 2 / 3 / 3; font-size: .86em }
+.project-tiles {
+  display: block;
+  position: relative;
+  width: clamp(5em, 13vw, 11em);
+  aspect-ratio: 8 / 5;
+  margin: 0 auto .35em;
+}
+.project-tiles i { position: absolute; box-sizing: border-box; padding: 2px }
+.project-tiles i::before {
+  content: '';
+  display: block;
+  height: 100%;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: #ff526b14;
+}
+.project-tiles i:last-child::before { background: #ff526b55 }
+.project-feature button:hover i::before { border-color: #ff97a6 }
+@media (max-width: 520px) {
+  .project-list > .project-feature { grid-template-columns: 1fr }
+  .project-feature button { grid-area: auto; justify-self: start; display: flex; align-items: center; gap: 1em }
+  .project-tiles { width: 7em; margin: 0 }
+}
+.project-feature strong { font-size: 1.25em }
+.project-feature a span { color: var(--muted) }
+.project-feature b { font-weight: 500 }
+.project-detail p { margin-block: 1.15em; max-width: 65ch }
+.project-detail img { display: block; width: 100%; max-height: 36vh; object-fit: contain; object-position: left }
+.project-detail a, .project-back, .project-links a { display: inline-block; padding-block: .65em }
+.project-detail a { margin-right: 1.25em }
+.project-detail a:has(img) { display: block; margin: 0 }
+.project-example { background: var(--surface); padding: 1em; border: 1px solid var(--line); border-radius: 5px }
+.project-example strong { color: var(--muted); font-weight: 500 }
+.project-example p { white-space: pre-wrap }
+@media (pointer: coarse) {
+  .explorer button, .explorer a, .explorer input { min-height: 44px }
+  .project-search input { font-size: 16px }
+}

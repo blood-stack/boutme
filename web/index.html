@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080b">
+  <meta name="description" content="Kevin Mok, an applied AI engineer in Toronto. Explore AI developer tools, full-stack projects and Linux software built in Blood.">
+  <title>Kevin Mok · Applied AI Engineer</title>
+  <link rel="icon" href="km.svg">
+  <link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fluid.css">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="explorer.css">
+  <script type="module" src="desktop.js"></script>
+</head>
+<body>
+  <div id="wallpaper" aria-hidden="true"><canvas id="fluid-canvas"></canvas></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="polybar">
+    <a class="brand" href="#about" aria-label="Kevin Mok home"><img src="km.svg" width="40" height="23" alt=""></a>
+    <nav aria-label="Workspaces">
+      <a href="#about" aria-current="page"><svg aria-hidden="true"><use href="icons.svg#user"/></svg> about</a>
+      <a href="#portfolio"><svg aria-hidden="true"><use href="icons.svg#folder"/></svg> portfolio</a>
+      <a href="https://kevin-mok.com/resume"><svg aria-hidden="true"><use href="icons.svg#document"/></svg> resume</a>
+      <a href="https://kevin-mok.com/blog"><svg aria-hidden="true"><use href="icons.svg#book"/></svg> blog</a>
+      <a href="#bitty"><svg aria-hidden="true"><use href="icons.svg#terminal"/></svg> bitty</a>
+    </nav>
+    <div class="clock"><svg aria-hidden="true"><use href="icons.svg#pin"/></svg> Toronto, ON <span></span><svg aria-hidden="true"><use href="icons.svg#clock"/></svg> <time id="time" aria-label="Toronto time"></time></div>
+  </header>
+  <div class="desktop">
+    <main id="main" class="tile focused" tabindex="-1">
+      <div class="titlebar">
+        <div class="prompt"><svg aria-hidden="true"><use href="icons.svg#terminal"/></svg> <span>kevin<span class="at">@</span>boutme</span><span class="path">~/about</span></div>
+        <button class="icon" id="maximize" aria-label="Maximize window" title="Maximize window"><svg aria-hidden="true"><use href="icons.svg#expand"/></svg></button>
+      </div>
+      <div id="viewport">
+        <div id="about" class="view">
+          <div class="intro">
+            <div class="bio">
+              <div class="availability">Available for work</div>
+              <h1>Hi, I’m <strong>Kevin Mok</strong><span class="cursor" aria-hidden="true"></span></h1>
+              <p class="role">Applied AI Engineer</p>
+              <p>I build tools that help developers work with AI agents, from tracking Codex sessions to managing model quotas.</p>
+              <p>At <b>Red Hat</b>, I built deployment tools for Kubernetes. Now I also write Linux apps in <a href="#portfolio/bloodstack">Blood</a>, the language powering this desktop.</p>
+              <div class="actions">
+                <a class="primary" href="https://kevin-mok.com/resume"><svg aria-hidden="true"><use href="icons.svg#document"/></svg> View résumé</a>
+                <a href="https://www.upwork.com/freelancers/kevinmok"><svg aria-hidden="true"><use href="icons.svg#upwork"/></svg> Upwork <svg aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+              </div>
+            </div>
+            <a class="photo" href="kevin.webp" aria-label="Open full portrait">
+              <img src="kevin.webp" width="640" height="960" alt="Kevin Mok wearing a Red Hat jacket" fetchpriority="high">
+              <span class="caption"><span>kevin-mok.jpg</span> <svg aria-hidden="true"><use href="icons.svg#expand"/></svg></span>
+            </a>
+          </div>
+          <section class="work" aria-labelledby="work-label">
+            <div class="work-heading">
+              <h2 id="work-label"><svg aria-hidden="true"><use href="icons.svg#folder"/></svg> Selected work</h2>
+              <a href="#portfolio">View all <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
+            </div>
+            <div class="featured">
+              <a href="#portfolio/bloodstack"><span class="art stack"></span><strong>Bloodstack <svg aria-hidden="true"><use href="icons.svg#out"/></svg></strong><span>Linux tools &amp; WebAssembly</span></a>
+              <a href="#portfolio/job-search-ops"><span class="art jobs"></span><strong>job-search-ops <svg aria-hidden="true"><use href="icons.svg#out"/></svg></strong><span>Application automation</span></a>
+              <a href="#portfolio/quotarev"><span class="art usage"></span><strong>quotarev <svg aria-hidden="true"><use href="icons.svg#out"/></svg></strong><span>AI usage dashboard</span></a>
+            </div>
+          </section>
+        </div>
+        <section id="portfolio" class="view" aria-label="Portfolio" hidden></section>
+        <section id="bitty" class="view" hidden>
+          <div class="bitty-heading">
+            <h2><svg aria-hidden="true"><use href="icons.svg#terminal"/></svg> Bitty</h2>
+            <div class="actions">
+              <button id="add-pane" aria-keyshortcuts="Alt+w">+ New terminal</button>
+              <button id="close-pane" aria-keyshortcuts="Alt+q"><svg aria-hidden="true"><use href="icons.svg#close"/></svg> Close</button>
+            </div>
+          </div>
+          <div id="sessions" role="group" aria-label="Focus a terminal"></div>
+          <div id="panes" aria-label="Simulated terminals"></div>
+          <div class="bitty-info"><span id="stack-count" role="status"></span><span>Sample sessions · <a href="#portfolio/bitty">About Bitty <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></a></span></div>
+        </section>
+        <section id="contact" class="view" hidden>
+          <h2>Contact Kevin</h2>
+          <p class="availability">Available for work</p>
+          <p>I’m based in Toronto, Canada. Find my email on my résumé or hire me on Upwork.</p>
+          <div class="actions">
+            <a class="primary" href="https://kevin-mok.com/resume"><svg aria-hidden="true"><use href="icons.svg#mail"/></svg> Email via résumé</a>
+            <a href="https://www.upwork.com/freelancers/kevinmok"><svg aria-hidden="true"><use href="icons.svg#upwork"/></svg> Upwork <svg aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+            <a href="https://www.linkedin.com/in/kev-mok/"><svg aria-hidden="true"><use href="icons.svg#linkedin"/></svg> LinkedIn <svg aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+          </div>
+        </section>
+        <p id="unavailable" role="alert" hidden>Desktop controls unavailable. <a href="https://kevin-mok.com/projects">Visit the project archive</a>.</p>
+      </div>
+    </main>
+    <section class="tile" id="neofetch" aria-labelledby="fetch-title" tabindex="-1">
+      <h2 id="fetch-title"><svg aria-hidden="true"><use href="icons.svg#terminal"/></svg> neofetch</h2>
+      <div class="system">
+        <img src="drop.svg" width="128" height="144" alt="">
+        <div>
+          <strong>kevin<span>@</span>boutme</strong>
+          <dl>
+            <dt>OS</dt><dd>Ubuntu Linux</dd>
+            <dt>WM</dt><dd>Hyprland</dd>
+            <dt>Shell</dt><dd>fish</dd>
+            <dt>Editor</dt><dd>Neovim</dd>
+            <dt>Lang</dt><dd>Blood 0.0.25</dd>
+          </dl>
+          <div class="palette" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="social">
+        <a href="https://github.com/Kevin-Mok"><svg aria-hidden="true"><use href="icons.svg#github"/></svg> GitHub</a>
+        <a href="https://www.linkedin.com/in/kev-mok/"><svg aria-hidden="true"><use href="icons.svg#linkedin"/></svg> LinkedIn</a>
+        <a href="https://x.com/Kev_Mok" aria-label="X profile"><svg aria-hidden="true"><use href="icons.svg#x"/></svg></a>
+        <a href="#contact"><svg aria-hidden="true"><use href="icons.svg#mail"/></svg> Contact</a>
+      </div>
+    </section>
+    <nav class="tile" id="contents" aria-labelledby="contents-title" tabindex="-1">
+      <h2 id="contents-title"><svg aria-hidden="true"><use href="icons.svg#tree"/></svg> contents</h2>
+      <div class="files">
+        <a href="#about" aria-current="page"><svg aria-hidden="true"><use href="icons.svg#user"/></svg> About</a>
+        <a href="#portfolio"><svg aria-hidden="true"><use href="icons.svg#folder"/></svg> Portfolio</a>
+        <a href="https://kevin-mok.com/resume"><svg aria-hidden="true"><use href="icons.svg#document"/></svg> Résumé <svg aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+        <a href="https://kevin-mok.com/blog"><svg aria-hidden="true"><use href="icons.svg#book"/></svg> Blog <svg aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+        <a href="#bitty"><svg aria-hidden="true"><use href="icons.svg#terminal"/></svg> Bitty</a>
+        <a href="#contact"><svg aria-hidden="true"><use href="icons.svg#mail"/></svg> Contact</a>
+      </div>
+      <div class="keys">
+        <div><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> <span>Focus</span></div>
+        <div><kbd>Tab</kbd> <span>Next</span></div>
+        <div><kbd>/</kbd> <span>Search</span></div>
+      </div>
+    </nav>
+    <section class="tile controls" id="fluid" aria-labelledby="fluid-title" tabindex="-1">
+      <div class="titlebar"><h2 id="fluid-title"><svg aria-hidden="true"><use href="icons.svg#fluid"/></svg> fluid</h2>
+        <button class="icon" id="reset-fluid" aria-label="Reset fluid opacity" title="Reset fluid opacity"><svg aria-hidden="true"><use href="icons.svg#reset"/></svg></button>
+      </div>
+      <label for="opacity">Opacity <output for="opacity">55%</output></label>
+      <input id="opacity" class="slider" name="fluid" type="range" min="0" max="85" value="55">
+    </section>
+    <section class="tile controls" id="beam" aria-labelledby="beam-title" tabindex="-1">
+      <div class="titlebar"><h2 id="beam-title"><svg aria-hidden="true"><use href="icons.svg#beam"/></svg> beam</h2>
+        <button class="icon" id="reset-beam" aria-label="Reset window effects" title="Reset window effects"><svg aria-hidden="true"><use href="icons.svg#reset"/></svg></button>
+      </div>
+      <div class="switches">
+        <label>Shadows <input id="shadows" name="shadows" type="checkbox" role="switch" checked></label>
+        <label>Rounded <input id="rounded" name="rounded" type="checkbox" role="switch" checked></label>
+        <label>Dim inactive <input id="dim" name="dim" type="checkbox" role="switch"></label>
+      </div>
+      <label for="transparency">Transparency <output for="transparency">22%</output></label>
+      <input id="transparency" class="slider" name="transparency" type="range" min="0" max="70" value="22">
+    </section>
+    <section class="tile" id="bps" aria-labelledby="bps-title" tabindex="-1">
+      <div class="titlebar"><h2 id="bps-title"><svg aria-hidden="true"><use href="icons.svg#activity"/></svg> bps</h2>
+        <button class="icon" id="open-bps" aria-label="Expand performance readings" title="Expand performance readings"><svg aria-hidden="true"><use href="icons.svg#expand"/></svg></button>
+      </div>
+      <div class="readings"><span><b data-fps>–</b> FPS</span><span><b data-frame>–</b> ms</span></div>
+      <canvas width="340" height="60" class="chart" aria-hidden="true"></canvas>
+      <div class="load">Load <b data-load>–</b> ms</div>
+    </section>
+  </div>
+  <dialog id="monitor" aria-labelledby="monitor-title">
+    <div class="titlebar"><h2 id="monitor-title"><svg aria-hidden="true"><use href="icons.svg#activity"/></svg> bps · Page performance</h2>
+      <form method="dialog"><button class="icon" aria-label="Close performance readings"><svg aria-hidden="true"><use href="icons.svg#close"/></svg></button></form>
+    </div>
+    <div class="readings"><span><b data-fps>–</b> FPS</span><span><b data-frame>–</b> ms per frame</span></div>
+    <canvas width="800" height="170" class="chart" aria-hidden="true"></canvas>
+    <dl>
+      <dt>Page load</dt><dd><b data-load>–</b> ms</dd>
+      <dt>First contentful paint</dt><dd id="paint">–</dd>
+      <dt>Fluid renderer</dt><dd id="renderer">–</dd>
+    </dl>
+    <a href="#portfolio/bps">About bps <svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
+  </dialog>
+</body>
+</html>

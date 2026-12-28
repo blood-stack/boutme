@@ -1,0 +1,7 @@
+/// Browser exports. Build as a wasm32 cdylib.
+Package {
+    name: "boutme"
+    version: "0.1.0"
+    deps: [Dep { name: "boutmecore" }]
+    ffi: Ffi { symbols: ["*"] }
+}

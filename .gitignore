@@ -1,0 +1,8 @@
+/target/
+/pkg/
+/.blood/
+/.ref/
+/.worktrees/
+/dist/
+/output/
+/node_modules/

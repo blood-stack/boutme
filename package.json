@@ -1,0 +1,10 @@
+{
+  "name": "boutme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "scripts/build",
+    "dev": "scripts/build && node scripts/serve.mjs static --dir dist",
+    "start": "scripts/build && node scripts/serve.mjs static --dir dist"
+  }
+}
