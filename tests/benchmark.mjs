@@ -62,9 +62,9 @@ async function measure(url) {
       nav('portfolio')
       const search = document.querySelector('input[type=search]')
       metrics.filterMs = await measureChange(i => {
-        search.value = i%2 ? '' : 'quotarev'
+        search.value = i%2 ? '' : 'fondly'
         search.dispatchEvent(new Event('input', {bubbles:true}))
-      }, i => document.querySelectorAll('.project-list a[href^="#portfolio/"]').length === (i%2 ? 9 : 1))
+      }, i => document.querySelector('.project-list a')?.hash === (i%2 ? '#portfolio/bloodstack' : '#portfolio/fondly'))
     }
     return metrics
   }, bytes)

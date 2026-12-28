@@ -67,6 +67,16 @@ maximize.onclick = () => zoom(!desktop.classList.contains('maximized'))
 wide.onchange = () => zoom(false)
 
 function navigation(api) {
+  const play = byId('play-bullet')
+  const player = play.parentElement
+  play.onclick = () => {
+    const game = document.createElement('iframe')
+    game.title = 'Bullet, a rooftop sniper game'
+    game.src = 'https://bloodstack.dev/bullet/'
+    game.allowFullscreen = true
+    player.replaceChildren(game)
+    game.focus({preventScroll:true})
+  }
   const showProjects = createExplorer(byId('portfolio'), api)
   let active = main
   function select(tile) {
@@ -91,6 +101,7 @@ function navigation(api) {
       return
     }
     const view = api.view(name)
+    if (view !== 'about' && !play.isConnected) player.replaceChildren(play)
     for (const section of viewport.querySelectorAll('.view')) section.hidden = section.id !== view
     for (const link of document.querySelectorAll('nav a')) {
       if (link.hash === '#' + view) link.setAttribute('aria-current', 'page')

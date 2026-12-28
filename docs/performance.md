@@ -46,7 +46,7 @@ local=http://127.0.0.1:3006/
 node tests/benchmark.mjs "$live" "$local" "$live" "$local" "$live" "$local"
 ```
 
-Each sample starts a new browser context with caching disabled. Count CDP encoded transfer lengths up to 1.4 seconds after load. Observe layout shifts until the first interaction. Sample 90 consecutive animation frame intervals. For each interaction type, dispatch 12 synthetic events and time through the next animation frame with the expected DOM change. Tab moves through windows. Local tests alternate the About and Portfolio links, then filter for quotarev and clear. These timings include rendering opportunities but exclude human input and physical display latency.
+Each sample starts a new browser context with caching disabled. Count CDP encoded transfer lengths up to 1.4 seconds after load. Observe layout shifts until the first interaction. Sample 90 consecutive animation frame intervals. For each interaction type, dispatch 12 synthetic events and time through the next animation frame with the expected DOM change. Tab moves through windows. Local tests alternate the About and Portfolio links, then filter for Fondly and clear (the original runs used the former quota dashboard). These timings include rendering opportunities but exclude human input and physical display latency.
 
 ## Screenshots
 

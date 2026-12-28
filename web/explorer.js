@@ -81,7 +81,7 @@ function feature(api) {
     label.textContent = count === 6 ? 'Reset panes' : 'Split pane +'
   }
   draw()
-  box.append(open, link('20 projects on bloodstack.dev ↗', 'https://bloodstack.dev/'), split)
+  box.append(open, link('Visit bloodstack.dev ↗', 'https://bloodstack.dev/'), split)
   return box
 }
 

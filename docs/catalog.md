@@ -1,6 +1,6 @@
 # Project catalog
 
-The explorer ships a reviewed list and five screenshots. To change it, review the public project, edit the catalog and its allowlist, then check visibility and demo evidence before building.
+The explorer ships a reviewed list and four screenshots. To change it, review the public project, edit the catalog and its allowlist, then check visibility and demo evidence before building.
 
 ## Review a project
 
@@ -15,4 +15,4 @@ The verifier runs separately from the static site. The browser never reads GitHu
 
 Open `#portfolio`, choose a category or press / to search. Arrow keys move through matches. Enter opens a result. Escape clears a query or returns from a detail. Copy a detail URL to share it. Search and category choices stay in memory.
 
-The Bloodstack collection links to the complete organization. Bitty, Beam and BPS open portfolio demonstrations. Banger, Bond, BSSH, Fondly and quotarev show public screenshots. The other six entries use interactive, synthetic examples to illustrate the documented behavior without running a shell or connecting any accounts.
+The Bloodstack collection links to the complete organization. Bitty, Beam and BPS open portfolio demonstrations. Banger, Bond, BSSH and Fondly show public screenshots. The other five entries use interactive, synthetic examples to illustrate the documented behavior without running a shell or connecting any accounts.

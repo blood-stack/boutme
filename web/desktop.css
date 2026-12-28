@@ -46,7 +46,7 @@ a:hover, button:hover { color: var(--accent) }
 .skip:focus { top: 8px; left: 8px }
 
 .polybar, .polybar nav, .polybar a, .clock, .titlebar, .prompt, h2, .icon,
-.actions, .actions > *, .social, .social a, .files a, .work-heading, .work-heading a,
+.actions, .actions > *, .social, .social a, .files a,
 .featured strong, .keys > div, .readings, .controls label, .bitty-heading, .bitty-info {
   display: flex;
   align-items: center;
@@ -107,11 +107,11 @@ time { min-width: 5ch }
 .square { --radius: 0px }
 .flat .tile { box-shadow: none }
 .dim .tile:not(.focused) { background: rgb(4 3 6 / min(1, var(--alpha) + .16)); border-color: #ffffff16 }
-.titlebar, .work-heading, .featured strong, .social, .controls label, .readings, .bitty-heading, .bitty-info {
+.titlebar, .featured strong, .social, .controls label, .readings, .bitty-heading, .bitty-info {
   justify-content: space-between;
 }
 h2, .prompt { gap: .65em; font-weight: 700; font-size: 1.1em; line-height: 1.3 }
-h2 svg, .prompt svg, .at, .path, .work-heading a, .bio a:not(.actions a), .bitty-info a, dialog a, #unavailable a { color: var(--accent) }
+h2 svg, .prompt svg, .at, .path, .bio a:not(.actions a), .bitty-info a, dialog a, #unavailable a { color: var(--accent) }
 .icon {
   justify-content: center;
   width: 32px;
@@ -174,7 +174,7 @@ h1 strong { color: var(--ruby); font-weight: inherit }
 .role { font-size: 1.48em; font-weight: 700; letter-spacing: -.045em; margin-bottom: .95em }
 .bio p:not(.role), #contact p:not(.availability) { color: #d2ccd2; line-height: 1.65; margin-top: .88em; max-width: 55ch }
 .bio b { color: var(--text) }
-.bio a:hover, .work-heading a:hover, .bitty-info a:hover, dialog a:hover { text-decoration: underline }
+.bio a:hover, .bitty-info a:hover, dialog a:hover { text-decoration: underline }
 .actions { gap: .85em; flex-wrap: wrap; margin-top: 1.65em; font-size: .94em }
 .actions > * {
   min-height: 3em;
@@ -207,11 +207,44 @@ h1 strong { color: var(--ruby); font-weight: inherit }
   color: #d9ced3;
 }
 .photo .caption svg { width: 1em; height: 1em }
-.work-heading { margin-bottom: 1.1em }
-.work-heading h2 { font-size: 1.16em }
-.work-heading a { gap: .6em; font-size: .87em }
-.featured { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1em }
-.featured a {
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  column-gap: 5.5%;
+  align-items: end;
+}
+.player {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: min(9px, var(--radius));
+  background: #10090c;
+}
+@media (min-width: 1024px) {
+  #about { height: 100% }
+  .work { flex: 1; min-height: 190px }
+  .game { container-type: size; align-self: stretch; display: flex; align-items: end }
+  .player { width: min(100%, 177.778cqh) }
+}
+#play-bullet, .player iframe { display: block; width: 100%; height: 100%; border: 0 }
+#play-bullet { background: #170c0e url(bullet.jpg) center / cover }
+#play-bullet span {
+  display: inline-block;
+  padding: .7em 1.2em;
+  color: white;
+  font-weight: bold;
+  background: #10090cec;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+}
+#play-bullet:is(:hover, :focus-visible) span { background: #c91635 }
+/* Keep Bullet’s fixed touch controls apart in short frames. */
+@container (max-width: 640px) {
+  .player iframe { width: 200%; height: 200%; transform: scale(.5); transform-origin: top left }
+}
+.featured {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
@@ -221,16 +254,14 @@ h1 strong { color: var(--ruby); font-weight: inherit }
 }
 .art {
   display: block;
-  height: clamp(80px, 11.5vh, 180px);
+  aspect-ratio: 5 / 2;
   background: #180a0f url(work.svg) 0 center / 300% 100% no-repeat;
   border-bottom: 1px solid var(--line);
 }
-.jobs { background-position-x: 50% }
-.usage { background-position-x: 100% }
 .featured strong { font-size: .96em; margin: .9em 1em .28em; letter-spacing: -.035em }
 .featured svg { color: var(--accent); width: 1em }
-.featured a > span:last-child { margin: 0 1.2em 1.2em; color: var(--muted); font-size: .79em }
-.featured a:hover { border-color: var(--accent) }
+.featured > span:last-child { margin: 0 1.2em 1.2em; color: var(--muted); font-size: .79em }
+.featured:hover { border-color: var(--accent) }
 #contact h2 { font-size: 2em; margin-bottom: .8em }
 
 #neofetch {
@@ -385,9 +416,6 @@ button:disabled { opacity: .55; cursor: default }
   .bio p:not(.role) { margin-top: .65em; line-height: 1.52 }
   .actions { margin-top: 1.15em }
   .photo { width: min(100%, 31vh); justify-self: center }
-  .art { height: clamp(62px,10.6vh,90px) }
-  .featured strong { margin-top: .6em }
-  .featured a > span:last-child { margin-bottom: .85em }
   .system dl { margin: .36em 0 .6em; gap: .06em 1.35em }
   .system img { max-width: 15vh }
   .social { padding-top: .6em }
@@ -404,8 +432,6 @@ button:disabled { opacity: .55; cursor: default }
 @media (min-width: 1024px) and (max-width: 1220px) {
   .tile { --inset: 12px }
   .keys { font-size: 10px }
-  .featured { gap: .65em }
-  .featured strong { font-size: .89em }
 }
 @media (max-width: 1023px) {
   :root { --small: 14px; --gap: 12px; --pad: 4vw; font-size: clamp(14px,1.85vw,17px) }
@@ -419,10 +445,6 @@ button:disabled { opacity: .55; cursor: default }
   #viewport { padding-block: 2em }
   h1 { font-size: 4.7vw }
   #about { gap: 2.3em }
-  .featured { gap: .75em }
-  .featured strong { font-size: .92em; margin-inline: .75em }
-  .featured a > span:last-child { font-size: .77em; margin-inline: .9em }
-  .art { height: 12vw }
   .system { padding-block: 1em }
   .system img { max-width: 146px }
   .social { justify-content: space-around }
@@ -446,6 +468,10 @@ button:disabled { opacity: .55; cursor: default }
   .polybar nav a { padding-inline: .25em }
   .brand img { width: 2.25em }
   .intro { grid-template-columns: 1fr 26%; gap: 0 12px; align-items: start }
+  .work { grid-template-columns: 1fr; gap: 1em }
+  .featured { display: grid; grid-template-columns: 29% 1fr; align-items: end }
+  .art { grid-row: span 2; height: 100%; aspect-ratio: auto; border: 0 }
+  .featured > span:last-child { align-self: start }
   .bio { display: contents }
   .bio > * { grid-column: 1 }
   .bio p:not(.role), .bio .actions { grid-column: 1 / -1 }
@@ -454,11 +480,6 @@ button:disabled { opacity: .55; cursor: default }
   .role { font-size: clamp(14px,4vw,25px); margin: 0 0 .65em }
   .photo { grid-column: 2; grid-row: 1 / 4; align-self: center; margin-bottom: .6em }
   .photo .caption { display: none }
-  .featured { grid-template-columns: 1fr }
-  .featured a { display: grid; grid-template-columns: 29% 1fr; padding-right: .55em; align-items: end }
-  .featured a > .art { grid-row: 1 / 3; height: 100%; min-height: 76px; border: 0; border-right: 1px solid var(--line); background-size: 300% 75% }
-  .featured strong { font-size: 1em; margin: .75em 0 .25em 1em }
-  .featured a > span:last-child { margin: 0 0 .8em 1.25em; font-size: .8em; align-self: start }
   #contact .actions { align-items: start; flex-direction: column }
 }
 @media (max-width: 520px) {
@@ -469,7 +490,6 @@ button:disabled { opacity: .55; cursor: default }
   .polybar nav a { min-height: 44px }
   .actions { gap: .6em }
   .actions > * { padding: .7em .85em; font-size: .96em; min-height: 44px }
-  .work-heading h2 { font-size: 1.06em }
   .system { font-size: .92em; gap: 1em }
   .social { justify-content: space-between; font-size: .86em }
   .files a { gap: .55em; padding-inline: .5em }

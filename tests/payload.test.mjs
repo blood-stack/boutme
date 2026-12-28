@@ -7,7 +7,7 @@ test('release contains only public assets, the reviewed catalog and local applic
   const files = readdirSync('dist', {recursive:true}).filter(file => !lstatSync('dist/'+file).isDirectory())
   const images = projects.filter(p=>p.image).map(p=>'projects/'+p.slug+'.'+p.image.split('.').pop())
   const expected = [
-    'index.html', 'km.svg', 'icons.svg', 'drop.svg', 'work.svg', 'kevin.webp',
+    'index.html', 'km.svg', 'icons.svg', 'drop.svg', 'work.svg', 'bullet.jpg', 'kevin.webp',
     'fonts/JetBrainsMono-Regular.woff2', 'fonts/JetBrainsMono-Bold.woff2', 'fonts/OFL.txt',
     'boutme.wasm', 'fluid.wasm', 'LICENSE-blood', ...images,
     'desktop.css', 'explorer.css', 'fluid.css', 'desktop.js', 'bitty.js',

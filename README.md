@@ -32,13 +32,14 @@ Both `pnpm dev` and `pnpm start` rebuild and serve only `dist/`. The wrapper sca
 
 Bitty halves the available space clockwise. When another split would leave fewer than 24 columns or eight rows, the next session shares a pane. The [layout tests](core/layout_tests.blood) cover odd dimensions and the exact cutoff.
 
-- **Portfolio** groups Bloodstack into one collection. Split its miniature panes, open the collection, or search all projects with **/**. In the list, use the arrow keys and Enter. Escape clears a search or exits a detail. Share its fragment, such as `#portfolio/quotarev`.
+- **About** embeds [Bullet](https://bloodstack.dev/bullet/) in a 16:9 frame. Select **Play Bullet** to start in place. Leaving About stops the game. The game needs WebGL2 and a connection to Bloodstack. Expect stylized gore and a brief flash.
+- **Portfolio** features only [Bloodstack](https://bloodstack.dev/). Split its miniature panes, open the collection, or search all projects with **/**. In the list, use the arrow keys and Enter. Escape clears a search or exits a detail. Share its fragment, such as `#portfolio/fondly`.
 - **Tab** and **Shift+Tab** cycle desktop windows from the desktop or a window frame. Enter moves into a window. Use **h j k l** to move left, down, up and right outside text fields. Escape leaves a maximized window. Below 1024px the windows stack and the page scrolls.
 - **Fluid** controls wallpaper opacity. **Beam** controls window transparency, shadows, corners and inactive dimming. Each reset affects only that window. Preferences stay in local storage for the current origin. Storage errors fall back to in-memory choices.
 - **Bitty** opens three sample terminals. Select a tab or pane, add up to 12, and close down to one. Use left and right arrows on a tab. Alt+W, Alt+Q and Alt+P/N work where the browser and desktop pass them through.
 - **bps** measures this page. The bars show the latest 48 frame intervals, capped at 40 ms on the graph. Expand for paint timing, renderer state and drawing size. Fluid targets device resolution up to 4K and adjusts to frame load. Hidden tabs suspend sampling and animation. Reduced motion holds the fluid still. Without WebGL2, a static wallpaper remains.
 
-The [reviewed catalog](docs/catalog.md) covers tools for application review, Codex session analysis and AI quota monitoring, alongside Linux, web and teaching projects. Each detail includes a source and either a live interaction, a screenshot or a guided sample. No GitHub requests run during normal browsing. The [résumé selector](https://kevin-mok.com/resume), [blog](https://kevin-mok.com/blog) and [project archive](https://kevin-mok.com/projects) stay on the existing site.
+The [reviewed catalog](docs/catalog.md) covers Codex session analysis, alongside Linux, web and teaching projects. Each detail includes a source and either a live interaction, a screenshot or a guided sample. No GitHub requests run during normal browsing. The [résumé selector](https://kevin-mok.com/resume), [blog](https://kevin-mok.com/blog) and [project archive](https://kevin-mok.com/projects) stay on the existing site.
 
 ## Verify
 

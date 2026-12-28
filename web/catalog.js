@@ -2,21 +2,11 @@ export const categories = { Featured: 0, AI: 1, Bloodstack: 2, Web: 4, Linux: 8,
 const { AI, Bloodstack, Web, Linux, Education } = categories
 
 export const collection = {
-  slug: 'bloodstack', name: 'Bloodstack', repo: 'blood-stack/bloodstack-site',
+  slug: 'bloodstack', name: 'Bloodstack', repo: 'blood-stack/bloodstack',
   purpose: 'Native Linux tools and browser experiments built with Blood.'
 }
 
 export const projects = [
-  {
-    slug: 'job-search-ops', name: 'job-search-ops', mask: AI, tech: 'TypeScript · OpenClaw · SQLite',
-    purpose: 'Turn job alerts into application drafts for human review.',
-    evidence: 'Replayable fixtures test duplicate alerts and retries. Each draft draws from approved résumé bullets and stays attached to its job thread.',
-    steps: [
-      'Inbox    Two alerts for the same developer role, both pointing to posting 42.',
-      'Review   One SQLite record for posting 42. A replay keeps the same review thread.',
-      'Draft    Match the TypeScript requirement to an approved project. Leave unsupported skills out.'
-    ]
-  },
   {
     slug: 'track-codex-sessions', name: 'Codex Time', mask: AI | Linux, tech: 'Python · systemd',
     purpose: 'Find where Codex spent time and resume a session from the terminal.',
@@ -26,12 +16,6 @@ export const projects = [
       '09:12   Pause for approval. The next 4 minutes count as waiting.',
       '09:16   Resume for 5 minutes. The report counts 17 minutes of work over 21 minutes.'
     ]
-  },
-  {
-    slug: 'quotarev', name: 'quotarev', mask: AI | Linux, tech: 'Rust · SQLite',
-    purpose: 'Compare remaining AI coding quotas and burn rates in one terminal.',
-    evidence: 'The dashboard draws cached results while a worker refreshes usage. Golden tests compare the Rust output against the original Python tool.',
-    image: 'docs/screenshots/dashboard.png', alt: 'Quota, reset and burn rates for test subscriptions'
   },
   {
     slug: 'fondly', name: 'Fondly', mask: Linux, tech: 'Rust · Vulkan · X11',
@@ -124,6 +108,6 @@ export const projects = [
 
 export function filterProjects(api, query, category) {
   const term = query.trim()
-  if (!category && !term) return [collection, ...projects.filter(p => !(p.mask & Bloodstack))]
+  if (!category && !term) return [collection]
   return projects.filter(p => api.matches([p.name, p.slug, p.tech, p.purpose, ...p.labels].join(' '), term, p.mask, category))
 }

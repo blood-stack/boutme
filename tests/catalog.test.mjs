@@ -4,13 +4,13 @@ import { readFileSync } from 'node:fs'
 import { projects, categories, collection, filterProjects } from '../web/catalog.js'
 import { createExplorer } from '../web/explorer.js'
 
-const personal = ['job-search-ops', 'track-codex-sessions', 'quotarev', 'fondly', 'ranger-tui',
+const personal = ['track-codex-sessions', 'fondly', 'ranger-tui',
   'nextjs-chess-analytics', 'spotify-library-intelligence-dashboard', 'sliding-window']
 const blood = ['bitty', 'banger', 'bond', 'bssh', 'beam', 'bps']
 
 test('exact reviewed public allowlist, substantive details and local demos', () => {
   assert.equal(typeof createExplorer, 'function')
-  assert.equal(collection.repo, 'blood-stack/bloodstack-site')
+  assert.equal(collection.repo, 'blood-stack/bloodstack')
   assert.deepEqual(projects.map(p => p.repo), [
     ...personal.map(name => 'Kevin-Mok/' + name), ...blood.map(name => 'blood-stack/' + name)
   ])
@@ -31,11 +31,11 @@ test('featured groups Bloodstack once, search and categories can find nested pro
     (!category || (category & mask)) && text.toLowerCase().includes(query.toLowerCase()) }
   const find = (query, category = 'Featured') =>
     filterProjects(api, query, categories[category]).map(p => p.slug)
-  assert.deepEqual(find(''), ['bloodstack', ...personal])
+  assert.deepEqual(find(''), ['bloodstack'])
   assert.deepEqual(find('', 'Bloodstack'), blood)
   assert.deepEqual(find('Bloodstack'), blood)
   assert.deepEqual(find('  BSSH '), ['bssh'])
-  assert.deepEqual(find('rust', 'AI'), ['quotarev'])
+  assert.deepEqual(find('python', 'AI'), ['track-codex-sessions'])
   assert.deepEqual(find('Spotify', 'Web'), ['spotify-library-intelligence-dashboard'])
   assert.deepEqual(find('', 'Education'), ['sliding-window'])
   assert.deepEqual(find('ranger', 'Linux'), ['ranger-tui', 'banger'])
