@@ -5,10 +5,11 @@ stage=$(mktemp -d .build.XXXXXX)
 root=$stage
 trap 'rm -rf "$root"' EXIT
 if [[ ${1:-} == --vercel ]]; then
-  sha256sum workspace.blood app/*.blood core/*.blood scripts/wasm deploy/boutme.wasm | diff -u deploy/wasm.sha256 - || {
+  actual=$(sha256sum workspace.blood app/*.blood core/*.blood scripts/wasm deploy/boutme.wasm)
+  if [[ $actual != "$(<deploy/wasm.sha256)" ]]; then
     echo "Blood inputs changed. Run scripts/refresh-wasm and commit deploy/." >&2
     exit 1
-  }
+  fi
   stage="$root/_boutme"
   mkdir "$stage"
   cp deploy/boutme.wasm "$stage/"

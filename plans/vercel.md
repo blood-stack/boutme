@@ -8,3 +8,4 @@ Serve the portfolio at the site root and reserve /_boutme/ for its files. Keep t
 - [ ] Verify native Git linkage separately from CLI release status.
 
 The first isolation test failed at km.svg. The Vercel build now prefixes static paths, including module-relative image URLs. A compiled copy of the application core is checked against the source list and the binary digest. No private build environment is uploaded. The public GitHub repository had no Vercel App installation at setup. See the [connection report](../docs/postmortem/2026-12-28-vercel-connection.md).
+The remote build lacked diff. Reproduced with a restricted PATH, replaced diff with a Bash comparison and reran the same check successfully.
