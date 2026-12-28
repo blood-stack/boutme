@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "scripts/build --vercel",
+  "outputDirectory": "dist"
+}

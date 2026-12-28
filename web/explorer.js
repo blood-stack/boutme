@@ -46,7 +46,7 @@ function detail(project, api) {
   box.append(title, element('small', project.tech), element('p', project.purpose))
   if (project.image) {
     const image = element('img')
-    image.src = './projects/' + project.slug + '.' + project.image.split('.').pop()
+    image.src = new URL('./projects/' + project.slug + '.' + project.image.split('.').pop(), import.meta.url).href
     image.alt = project.alt
     const full = link('', image.src)
     full.append(image)

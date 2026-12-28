@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+scripts/wasm deploy/boutme.wasm
+chmod 644 deploy/boutme.wasm
+sha256sum workspace.blood app/*.blood core/*.blood scripts/wasm deploy/boutme.wasm > deploy/wasm.sha256

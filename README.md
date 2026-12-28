@@ -61,3 +61,9 @@ The résumé and email contact details stay on the existing site. The profile us
 ## License
 
 This repository has no project-wide license. JetBrains Mono ships with its [OFL notice](web/fonts/OFL.txt). The fluid module and renderer derive from Bloodstack and Anomaly’s Airlock under the [MIT license](web/LICENSE-blood).
+
+## Publishing
+
+[kevin-mok.com](https://kevin-mok.com/) serves the homepage and `/_boutme/` from the Vercel project. Other routes, including the résumé and project archive, stay on the existing application. GitHub main is the production source. Verify the deployed revision before relying on an update.
+
+Local builds compile the core from source. Vercel uses the checked-in WebAssembly module because its build image lacks the Blood toolchain. After changing Blood inputs, run `scripts/refresh-wasm` and commit both files in `deploy/`. Run `node tests/vercel.mjs` to build the production layout and check the asset paths. A stale checksum stops the build. Run `pnpm build` to restore the local layout.

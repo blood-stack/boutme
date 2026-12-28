@@ -2,12 +2,28 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 stage=$(mktemp -d .build.XXXXXX)
-trap 'rm -rf "$stage"' EXIT
-scripts/wasm "$stage/boutme.wasm"
+root=$stage
+trap 'rm -rf "$root"' EXIT
+if [[ ${1:-} == --vercel ]]; then
+  sha256sum workspace.blood app/*.blood core/*.blood scripts/wasm deploy/boutme.wasm | diff -u deploy/wasm.sha256 - || {
+    echo "Blood inputs changed. Run scripts/refresh-wasm and commit deploy/." >&2
+    exit 1
+  }
+  stage="$root/_boutme"
+  mkdir "$stage"
+  cp deploy/boutme.wasm "$stage/"
+else
+  scripts/wasm "$stage/boutme.wasm"
+fi
 mkdir "$stage"/{fonts,projects}
 cp web/{index.html,LICENSE-blood,fluid.wasm,kevin.webp} web/{icons,drop,km,work}.svg "$stage/"
 cp web/{desktop,explorer,fluid}.css web/{desktop,explorer,bitty,performance,state,catalog,fluid}.js "$stage/"
 cp web/fonts/{OFL.txt,JetBrainsMono-{Regular,Bold}.woff2} "$stage/fonts/"
 cp web/projects/{banger.png,bond.png,bssh.png,fondly.jpg,quotarev.png} "$stage/projects/"
+if [[ $stage != "$root" ]]; then
+  # Keep fragment links on the homepage and reserve all other routes for Next.js.
+  sed -E 's@(href|src)="([^#:/"][^":]*)"@\1="/_boutme/\2"@g' "$stage/index.html" > "$root/index.html"
+  rm "$stage/index.html"
+fi
 rm -rf dist
-mv "$stage" dist
+mv "$root" dist

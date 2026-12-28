@@ -33,3 +33,11 @@ The last two checks need network access. The verifier uses authenticated GitHub 
 | Expand bps, watch the values, then press Escape. Switch tabs and return. | Chart and timing values update. Escape restores focus. Hidden rendering stops and resumes on return. |
 | Enable reduced motion, then disable WebGL2 and reload. | Reduced motion holds one frame. With WebGL2 unavailable the background is static and the portfolio remains usable. |
 | Open the résumé selector, choose variants, download, then check Blog, Project archive, email and Upwork. | Résumés remain on the existing site. Links reach their original destinations. External profiles may require a signed-in interactive browser. |
+
+## Production routing
+
+| Action | Expected |
+|---|---|
+| Load the homepage and open the Bond project from its share URL. | The six windows appear and the project image loads from /_boutme/projects/. |
+| Check /resume, /blog, /projects and a PDF download. | The original application still serves those routes. |
+| Inspect the Vercel production deployment. | The branch is main and the deployed revision matches the reviewed GitHub commit. A CLI deployment alone does not verify the Git integration. |
