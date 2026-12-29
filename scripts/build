@@ -19,6 +19,7 @@ fi
 mkdir "$stage"/{fonts,projects}
 cp web/{index.html,LICENSE-blood,fluid.wasm,bullet.jpg,kevin.webp} web/{icons,drop,km,work}.svg "$stage/"
 cp web/{desktop,explorer,fluid}.css web/{desktop,explorer,bitty,performance,state,catalog,fluid}.js "$stage/"
+cp assets/social-preview.png "$stage/social-preview.png"
 cp web/fonts/{OFL.txt,JetBrainsMono-{Regular,Bold}.woff2} "$stage/fonts/"
 cp web/projects/{banger.png,bond.png,bssh.png,fondly.jpg} "$stage/projects/"
 if [[ $stage != "$root" ]]; then

@@ -9,7 +9,7 @@ test('release contains only public assets, the reviewed catalog and local applic
   const expected = [
     'index.html', 'km.svg', 'icons.svg', 'drop.svg', 'work.svg', 'bullet.jpg', 'kevin.webp',
     'fonts/JetBrainsMono-Regular.woff2', 'fonts/JetBrainsMono-Bold.woff2', 'fonts/OFL.txt',
-    'boutme.wasm', 'fluid.wasm', 'LICENSE-blood', ...images,
+    'boutme.wasm', 'fluid.wasm', 'LICENSE-blood', 'social-preview.png', ...images,
     'desktop.css', 'explorer.css', 'fluid.css', 'desktop.js', 'bitty.js',
     'explorer.js', 'performance.js', 'catalog.js', 'state.js', 'fluid.js'
   ]
@@ -17,7 +17,10 @@ test('release contains only public assets, the reviewed catalog and local applic
   for (const file of files) {
     const path = 'dist/'+file
     assert.ok(lstatSync(path).isFile())
-    if (file !== 'boutme.wasm') assert.ok(readFileSync(path).equals(readFileSync('web/'+file)), file)
+    if (file !== 'boutme.wasm') {
+      const source = file === 'social-preview.png' ? 'assets/'+file : 'web/'+file
+      assert.ok(readFileSync(path).equals(readFileSync(source)), file)
+    }
     assert.doesNotMatch(readFileSync(path,'latin1'), /api\.github\.com|\/home\/|\.git\/config|github_pat_/)
   }
 })

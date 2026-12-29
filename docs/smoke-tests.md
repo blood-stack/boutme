@@ -43,5 +43,6 @@ The fluid check verifies native allocation at 1440×900 and 3840×2160, then rep
 | Action | Expected |
 |---|---|
 | Load the homepage and open the Bond project from its share URL. | The six windows appear and the project image loads from /_boutme/projects/. |
+| Read the homepage head and fetch its declared share image. | `og:image` and `twitter:image` name `https://kevin-mok.com/_boutme/social-preview.png`, which returns 200 as a 1280 × 640 PNG. |
 | Check /resume, /blog, /projects and a PDF download. | The original application still serves those routes. |
 | Inspect the Vercel production deployment. | The branch is main and the deployed revision matches the reviewed GitHub commit. A CLI deployment alone does not verify the Git integration. |
