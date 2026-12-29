@@ -105,3 +105,13 @@ The owner approved a public repository at [blood-stack/boutme](https://github.co
 - [x] Set the About line and ten topics. Verify the public tree and README before the initial push. Check the remote commit afterward.
 
 The social card requires manual upload in GitHub settings. No public demo URL is configured. Keep the local development branch out of all pushes.
+
+## Publish the homepage share card
+
+A link preview of `https://kevin-mok.com/` rendered title and description with no image. The head had no `og:` or `twitter:` tags and the build never staged the card. `web/index.html` now declares the card at `/_boutme/social-preview.png`, `scripts/build` stages it, and `tests/metadata.test.mjs` guards the tags, the 1280 × 640 size and the Vercel upload rule.
+
+- [x] Reproducer failed on the missing metadata and staging copy, then passed 5 of 5.
+- [x] Production `2716280` is `● Ready`; Blink reads a 1280 × 640 PNG on the homepage.
+- [x] `.vercelignore` no longer hides `assets`; the `!` negation did not work in two deployments.
+
+See [the incident](../docs/postmortem/2026-12-28-share-card.md) for the logs and hashes.

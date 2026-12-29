@@ -1,7 +1,7 @@
 # The homepage share card has no image
 
 **Date:** 2026-12-28
-**Status:** fix pushed, verifying the deployment
+**Status:** resolved and verified in production
 **Surface:** kevin-mok.com homepage, served from the `boutme` Vercel project
 
 ## Symptom
@@ -67,6 +67,54 @@ the build and never served from `outputDirectory`, so uploading them changes
 neither the public tree nor the site. The regression guard now fails if
 `.vercelignore` ignores `assets` without a working re-include.
 
-## Next steps
+## Root cause
 
-- Verify the deployed page and image, then rerun the Blink audit.
+The homepage head never declared an `og:image`, `twitter:image` or card type,
+and the build never staged the card it already had. The tracked PNG was
+available but unreachable, so every previewer correctly rendered text only.
+
+A second cause blocked the first fix in production: `.vercelignore` excluded
+`assets`, so the uploaded build input lacked the file `scripts/build` copies.
+Vercel also ignored the `!assets/social-preview.png` negation.
+
+## Resolution
+
+- `web/index.html` declares `og:type`, `og:site_name`, `og:url`, `og:title`,
+  `og:description`, `og:image`, `og:image:width`, `og:image:height`,
+  `og:image:alt` and the matching `twitter:` fields. The image is the absolute
+  `https://kevin-mok.com/_boutme/social-preview.png`.
+- `scripts/build` copies `assets/social-preview.png` into the staged tree, which
+  lands at `/_boutme/social-preview.png` in production and `dist/` locally.
+- `.vercelignore` no longer excludes `assets`, and `tests/metadata.test.mjs`
+  fails if that exclusion returns without a working re-include.
+- `tests/payload.test.mjs` accounts for the new staged file and compares it with
+  its `assets/` source.
+
+## Verification
+
+- Reproducer: `node --test tests/metadata.test.mjs` failed 3 of 4 assertions
+  before the change (`expected 'website'`, `expected 'summary_large_image'`,
+  missing staging copy) and passes 5 of 5 after it.
+- `BLOOD_TOOLCHAIN=0.0.25 pnpm build` printed
+  `ok: built boutme -> .build.Tp6QEv/boutme.wasm`; the local server returned the
+  card at `http://127.0.0.1:3098/social-preview.png` with HTTP 200,
+  `image/png`, 324677 bytes.
+- `node --test tests/*.test.mjs` passed 17 of 17, and
+  `BLOOD_TOOLCHAIN=0.0.25 node tests/vercel.mjs` printed
+  `PASS Vercel asset isolation`.
+- Deployment `2716280` reached production and Vercel reported `● Ready`. The
+  live head now carries 9 `og:`/`twitter:` tags, and
+  `https://kevin-mok.com/_boutme/social-preview.png` returns 200 as a
+  1280 × 640 PNG whose SHA-256
+  (`571b7a2353539467005a141abed5df29d9143d35b86d17524742b9d812136d0d`) matches
+  `assets/social-preview.png`.
+- `blink https://kevin-mok.com/ --all --audit` now reports an
+  `image/png 1280x640 324677 bytes` card for Facebook, X and the other clients,
+  replacing the earlier text-only output.
+
+## Follow-ups
+
+- The GitHub repository social preview still needs the manual upload described
+  in `README.md`; that is a separate surface and unrelated to this homepage fix.
+- The tracked `postmortem-memory-fix` ledger carried a duplicate report entry
+  during this task, which blocked lookups until a deduplicated copy was used.
