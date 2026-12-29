@@ -14,11 +14,12 @@ node tests/fluid-fps.mjs "$url"
 node tests/sizing.mjs "$url"
 node tests/explorer.mjs "$url"
 xvfb-run -a node tests/visibility.mjs "$url"
+node scripts/social-preview.mjs --no-build
 node scripts/verify-projects.mjs
 node tests/links.mjs
 ```
 
-The fluid check verifies native allocation at 1440×900 and 3840×2160, then reports five seconds of pointer motion at each size. Check the GPU name, frame intervals, bps samples and active buffer sizes together. The last two checks need network access. The verifier uses authenticated GitHub CLI metadata and compares the five screenshot files with the reviewed upstream images. The link check selects every résumé variant, fetches each resulting download and checks HTTP status, PDF header and end marker without retaining the PDFs. The Chrome suite writes local captures under `output/playwright/`. The visibility test uses a disposable Chrome profile and leaves the personal profile alone.
+The fluid check verifies native allocation at 1440×900 and 3840×2160, then reports five seconds of pointer motion at each size. Check the GPU name, frame intervals, bps samples and active buffer sizes together. The card check screenshots `dist/` itself, waits for a steady frame rate and refuses anything but 1280 × 640 under 1 MB. The verifier and link check need network access. The verifier uses authenticated GitHub CLI metadata and compares the five screenshot files with the reviewed upstream images. The link check selects every résumé variant, fetches each resulting download and checks HTTP status, PDF header and end marker without retaining the PDFs. The Chrome suite writes local captures under `output/playwright/`. The visibility test uses a disposable Chrome profile and leaves the personal profile alone.
 
 ## Manual checks
 
@@ -35,6 +36,7 @@ The fluid check verifies native allocation at 1440×900 and 3840×2160, then rep
 | Expand bps, watch the values, then press Escape. Switch tabs and return. | The heartbeat trace and timing values update, including a downward spike when the page stalls, and active buffer dimensions appear. Escape restores focus. Hidden rendering stops and resumes on return. |
 | Enable reduced motion, then disable WebGL2 and reload. | Reduced motion holds one frame. With WebGL2 unavailable the background is static and the portfolio remains usable. |
 | Open the résumé selector, choose variants, download, then check Blog, Project archive, email and Upwork. | Résumés remain on the existing site. Links reach their original destinations. External profiles may require a signed-in interactive browser. |
+| Upload `assets/social-preview.png` in GitHub Settings, then paste the repository link into a chat app. | The preview shows the wordmark, `boutme.` and a current desktop shot with Bullet, at 1280 × 640. |
 
 ## Production routing
 

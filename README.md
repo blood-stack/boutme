@@ -2,7 +2,7 @@
 
 Explore Kevin Mok’s portfolio as a tiling desktop built with [Blood](https://github.com/anomalyco/blood) and WebAssembly.
 
-![Kevin Mok’s six-window desktop with selected projects, appearance controls and a live frame graph](assets/boutme.png)
+![Kevin Mok’s six-window desktop with the Bullet demo, a Bloodstack project card, appearance controls and a live frame graph](assets/boutme.png)
 
 The projects on this desktop help run it. Split a terminal to see how Bitty assigns space, drag across the wallpaper to stir the fluid, then watch the frame graph respond. If you build browser interfaces, you can trace each interaction from a DOM event into a tested Blood function.
 
@@ -68,3 +68,5 @@ This repository has no project-wide license. JetBrains Mono ships with its [OFL 
 [kevin-mok.com](https://kevin-mok.com/) serves the homepage and `/_boutme/` from the Vercel project. Other routes, including the résumé and project archive, stay on the existing application. The Vercel project `boutme` tracks `blood-stack/boutme` on `main`. Verify the deployed revision before relying on an update.
 
 Local builds compile the core from source. Vercel uses the checked-in WebAssembly module because its build image lacks the Blood toolchain. After changing Blood inputs, run `scripts/refresh-wasm` and commit both files in `deploy/`. Run `node tests/vercel.mjs` to build the production layout and check the asset paths. A stale checksum stops the build. Run `pnpm build` to restore the local layout.
+
+`node scripts/social-preview.mjs` rebuilds, screenshots the desktop and composes the 1280 × 640 [social card](assets/social-preview.png) with the wordmark. It needs Playwright, so pass `PLAYWRIGHT_FROM` as in [the smoke checks](docs/smoke-tests.md). GitHub does not update its social preview from a commit: upload the refreshed PNG under **Settings → General → Social preview → Edit**.

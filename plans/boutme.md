@@ -83,6 +83,14 @@ Exporting the staged files into an empty directory reproduced the served build b
 
 Read the [smoke checks](../docs/smoke-tests.md), [catalog review](../docs/catalog.md) and [build instructions](../README.md). The desktop and mobile screenshots are linked in the performance notes. The tested copy serves only the allowlisted output. No private checkout inventory or runtime GitHub query enters it. Six project examples use illustrative data. No command execution, production switch, PDF generation or résumé migration was introduced.
 
+## Refresh the social card
+
+The first card was composed by hand from the real desktop, so it fell behind the About changes that added Bullet and dropped the three-project strip. [`scripts/social-preview.mjs`](../scripts/social-preview.mjs) now rebuilds, screenshots `dist/` at 1440 × 900 with a steady 55+ FPS reading in bps, and lays the wordmark and copy beside that capture. It self-checks 1280 × 640 and the 1 MB limit, and writes the raw capture to `output/social/desktop.png`.
+
+- [x] Replace the stale card: `PLAYWRIGHT_FROM=... node scripts/social-preview.mjs` printed 1280×640 at 325 KB, and the same capture refreshed `assets/boutme.png`.
+- [x] Rerun the Blink audit. The live card still answers with GitHub's generated fallback, so the tracked PNG is not the served image yet.
+- [ ] Upload `assets/social-preview.png` under **Settings → General → Social preview → Edit** and confirm the saved card. Manual upload needs the owner's signed-in browser.
+
 The existing portfolio status fingerprint was identical before and after. Nine existing project paths responded successfully. The additional /projects/ai-pace-rs path from the pinned source returned 404 on the live origin and is absent from the new catalog. Upwork and LinkedIn rejected automated requests. The public profile URLs match the original site. A physical phone and cellular connection remain untested.
 
 Stop the tmux session named boutme-preview to remove the preview. A clean checkout can rebuild with the documented toolchain. This milestone preceded GitHub publication.
