@@ -40,7 +40,8 @@ test('the build stages the declared image', () => {
 
 test('Vercel uploads the card the build copies', () => {
   const lines = ignore.trim().split('\n').map((line) => line.trim())
-  if (lines.includes('assets')) {
-    assert.ok(lines.includes('!assets/social-preview.png'), '.vercelignore re-includes the card')
-  }
+  assert.ok(
+    !lines.includes('assets') || lines.includes('!assets/social-preview.png'),
+    '.vercelignore must upload assets/social-preview.png',
+  )
 })

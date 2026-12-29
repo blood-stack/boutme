@@ -3,10 +3,8 @@
 dist
 output
 node_modules
-assets
 docs
 plans
 prompts
 tasks
 tests
-!assets/social-preview.png

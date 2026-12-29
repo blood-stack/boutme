@@ -56,8 +56,16 @@ Error: [BUILD_UTILS_SPAWN_1] Command "scripts/build --vercel" exited with 1
 ```
 
 `.vercelignore` listed `assets`, which the build needs for the card the way it
-already needs `deploy/` for the wasm. The regression guard now fails if
-`assets` is ignored without `!assets/social-preview.png` beside it.
+already needs `deploy/` for the wasm.
+
+A negation line, `!assets/social-preview.png`, did not help: the next deployment
+(`ee3a51a`) removed the card again and failed with the same `cp` error. Vercel
+logs no ignored-file exception, so the wrapper does not honour that re-include.
+
+Resolution: drop `assets` from `.vercelignore`. Assets are source material for
+the build and never served from `outputDirectory`, so uploading them changes
+neither the public tree nor the site. The regression guard now fails if
+`.vercelignore` ignores `assets` without a working re-include.
 
 ## Next steps
 
