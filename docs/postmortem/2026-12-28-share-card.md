@@ -1,7 +1,7 @@
 # The homepage share card has no image
 
 **Date:** 2026-12-28
-**Status:** investigating
+**Status:** fix pushed, verifying the deployment
 **Surface:** kevin-mok.com homepage, served from the `boutme` Vercel project
 
 ## Symptom
@@ -43,9 +43,22 @@ matching finding for missing `og:image` cards; the closest entries were
 unrelated preview and image-attachment issues. Decision: treat this as a fresh
 incident, not a stored remedy.
 
+## Deploy failure on the first fix
+
+The first push (`adf9e24`) reached Vercel and the deployment failed in two
+seconds. Logs:
+
+```
+Removed 33 ignored files defined in .vercelignore
+/assets/social-preview.png
+cp: cannot stat 'assets/social-preview.png': No such file or directory
+Error: [BUILD_UTILS_SPAWN_1] Command "scripts/build --vercel" exited with 1
+```
+
+`.vercelignore` listed `assets`, which the build needs for the card the way it
+already needs `deploy/` for the wasm. The regression guard now fails if
+`assets` is ignored without `!assets/social-preview.png` beside it.
+
 ## Next steps
 
-- Add a reproducer that fails on the missing metadata and unstaged image.
-- Declare `og:` and `twitter:` tags in `web/index.html` and stage the card into
-  the build.
 - Verify the deployed page and image, then rerun the Blink audit.

@@ -4,6 +4,7 @@ import { test } from 'node:test'
 
 const index = await readFile('web/index.html', 'utf8')
 const build = await readFile('scripts/build', 'utf8')
+const ignore = await readFile('.vercelignore', 'utf8')
 const card = await readFile('assets/social-preview.png')
 
 function meta(property) {
@@ -35,4 +36,11 @@ test('the declared image is the tracked 1280 x 640 card', () => {
 
 test('the build stages the declared image', () => {
   assert.match(build, /assets\/social-preview\.png/, 'scripts/build copies the card into the build')
+})
+
+test('Vercel uploads the card the build copies', () => {
+  const lines = ignore.trim().split('\n').map((line) => line.trim())
+  if (lines.includes('assets')) {
+    assert.ok(lines.includes('!assets/social-preview.png'), '.vercelignore re-includes the card')
+  }
 })
